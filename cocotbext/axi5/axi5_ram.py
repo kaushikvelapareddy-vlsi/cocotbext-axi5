@@ -114,6 +114,8 @@ class Axi5Ram(Reset):
             self.b.clear()
             self.ar.clear()
             self.r.clear()
+            while not self._r_queue.empty():
+                self._r_queue.get_nowait()
         else:
             if self._cr_write is None:
                 self._cr_write = cocotb.start_soon(self._process_write())
